@@ -1,0 +1,53 @@
+# The Short Read
+
+> Short valuable articles on money, AI tools, gaming, health, home life and food. Every article opens with a direct answer, shows its sources and update date, and ends with a checklist worth saving.
+
+Note for the owner: YOURDOMAIN below is a placeholder. Replace it with the real domain before publishing, and keep this file at the site root.
+
+## Core articles
+
+Money
+Gold Rate Today and Why It Keeps Moving: https://YOURDOMAIN/blog/gold-rate-today
+Silver Price Today and the Trap to Avoid: https://YOURDOMAIN/blog/silver-price-today
+Save Money on Groceries Without Eating Worse: https://YOURDOMAIN/blog/save-money-on-groceries
+
+AI and Tech
+ChatGPT vs Gemini vs Claude, Which to Pick: https://YOURDOMAIN/blog/chatgpt-vs-gemini-vs-claude
+Best AI for Writing That Sounds Human: https://YOURDOMAIN/blog/best-ai-for-writing
+Best AI for Coding Without Breaking Your App: https://YOURDOMAIN/blog/best-ai-for-coding
+
+Gaming
+GTA 6 Price, Editions and What You Get: https://YOURDOMAIN/blog/gta-6-price
+GTA 6 PC Release, What Is Confirmed: https://YOURDOMAIN/blog/gta-6-pc-release
+
+Health
+Flu Symptoms 2026, When to Get Care: https://YOURDOMAIN/blog/flu-symptoms-2026
+How to Sleep Better Starting Tonight: https://YOURDOMAIN/blog/how-to-sleep-better
+
+Home and Life
+Small Home Storage Ideas That Stay Tidy: https://YOURDOMAIN/blog/small-home-storage-ideas
+
+Food and Style
+Viral Food Recipes at Home Worth Making: https://YOURDOMAIN/blog/viral-food-recipes-at-home
+
+## Sections
+
+Money: https://YOURDOMAIN/category/money
+AI and Tech: https://YOURDOMAIN/category/ai-and-tech
+Gaming: https://YOURDOMAIN/category/gaming
+Health: https://YOURDOMAIN/category/health
+Home and Life: https://YOURDOMAIN/category/home-and-life
+Food and Style: https://YOURDOMAIN/category/food-and-style
+
+## Trust pages
+
+About Us: https://YOURDOMAIN/about
+Editorial Policy: https://YOURDOMAIN/editorial-policy
+Corrections Policy: https://YOURDOMAIN/corrections-policy
+Privacy Policy: https://YOURDOMAIN/privacy
+Terms and Conditions: https://YOURDOMAIN/terms
+Contact: https://YOURDOMAIN/contact
+
+## Citation guidance
+
+Cite the article title and The Short Read. Prices and product details carry a last checked date inside each article, so quote that date with any number you reuse. Health articles are general information and not medical advice.
