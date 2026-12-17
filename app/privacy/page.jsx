@@ -31,7 +31,7 @@ export default function Page() {
       <p>Articles link to outside websites for sources, image credits and products. Those websites have their own privacy policies. The Short Read is not responsible for outside content or practices.</p>
       <h2>Children and changes</h2>
       <p>The Short Read is a general audience blog and does not knowingly collect personal information from children.</p>
-      <p>This policy may change when advertising, analytics or hosting tools change. The updated date on this page will change with it. Contact email placeholder: replace before publishing.</p>
+      <p>This policy may change when advertising, analytics or hosting tools change. The updated date on this page will change with it. Contact email: globalailearners@gmail.com.</p>
       <p>
         Read next: <Link href="/">Latest short reads</Link> · <Link href="/about">About Us</Link> · 
         <Link href="/contact">Contact</Link>
