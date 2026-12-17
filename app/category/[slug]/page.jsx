@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   return {
     title: category.name + " Short Reads",
     description:
-      "Short valuable " + category.name + " articles from The Short Read, with clear answers, checklists, pictures and updates worth bookmarking.",
+      category.intro,
     alternates: { canonical: "/category/" + category.slug },
     openGraph: {
       title: category.name + " | The Short Read",
@@ -37,10 +37,10 @@ export default async function CategoryPage({ params }) {
         <Link href="/">Home</Link> / {category.name}
       </nav>
       <div className="sectionHead">
-        <h2>{category.name}</h2>
+        <h1>{category.name}</h1>
         <p className="meta">{categoryPosts.length} short reads</p>
       </div>
-      <p>Clear answers first. Useful checklists. Pictures that earn their place. No filler.</p>
+      <p>{category.intro}</p>
       <div className="articleGrid">
         {categoryPosts.map((post, index) => (
           <ArticleCard key={post.slug} post={post} priority={index === 0} />
