@@ -8,7 +8,7 @@ Repository: https://github.com/globalailearners-create/the-short-read-blog
 
 Replace these placeholders first:
 
-1. YOURDOMAIN in environment settings and public pages where marked
+1. Live domain https://the-short-read-blog.vercel.app is the default. Set NEXT_PUBLIC_SITE_URL only if a custom domain replaces it
 2. Contact email placeholder on About, Contact, Privacy and Corrections pages
 3. Editor name placeholder on About
 4. Country placeholder in Terms
@@ -35,7 +35,7 @@ npm start
 Set the public site address before production build:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://YOURDOMAIN npm run build
+NEXT_PUBLIC_SITE_URL=https://the-short-read-blog.vercel.app npm run build
 ```
 
 ## Deploy
@@ -55,7 +55,7 @@ After deployment:
 
 1. Add the domain property in Google Search Console.
 2. Verify ownership with the DNS record Google gives you.
-3. Submit https://YOURDOMAIN/sitemap.xml
+3. Submit https://the-short-read-blog.vercel.app/sitemap.xml
 4. Inspect the homepage and one article URL.
 5. Request indexing for the homepage and best articles.
 6. Check coverage, mobile usability and Core Web Vitals after data appears.
@@ -92,4 +92,4 @@ The digital marketer workflow for this blog lives in the docs folder:
 2. [Prompt Tracking](docs/prompt-tracking.csv) with the fixed 30 starter prompts. Run them monthly in ChatGPT, Gemini, Perplexity and Claude where access allows, and record mention, citation, cited URL, competitors and position.
 3. [Content Brief Template](docs/content-brief-template.md). Copy it for every new article and fill every field before writing.
 
-Placeholders to replace before publishing: YOURDOMAIN, contact email, editor name, country in Terms, and the AdSense publisher ID in public/ads.txt after approval. Do not publish until the real values are in place.
+Placeholders to replace before publishing: contact email, editor name, country in Terms, and the AdSense publisher ID in public/ads.txt after approval. Do not publish until the real values are in place.
