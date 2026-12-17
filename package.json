@@ -1,0 +1,1 @@
+{"dependencies":{"next":"^15.1.0","react":"^19.0.0","react-dom":"^19.0.0"},"description":"The Short Read. A fast Next.js blog with short valuable articles, strong SEO AEO GEO, clean interface and security headers.","engines":{"node":">=18.18"},"name":"the-short-read-blog","private":true,"scripts":{"build":"next build","dev":"next dev","start":"next start"},"version":"1.0.0"}
