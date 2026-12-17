@@ -5,6 +5,18 @@ import RelatedPosts from "../../../components/RelatedPosts";
 import SafeImage from "../../../components/SafeImage";
 import { formatDate, getPost, posts, relatedPosts, site } from "../../../lib/posts";
 
+
+const postTables = {
+  "gold-rate-today": { title: "Gold units at a glance, checked 16 December 2026", headers: ["Unit", "What to check"], rows: [["Troy ounce", "World price near 3700 dollars"], ["Gram", "Divide ounce price by 31.1"], ["Tola", "11.66 grams, used in Pakistan and India"], ["Making charges", "Always extra, ask before buying"]] },
+  "silver-price-today": { title: "Silver units at a glance, checked 16 December 2026", headers: ["Unit", "What to check"], rows: [["Troy ounce", "World price near 43 dollars"], ["Gram", "About 1.40 dollars"], ["Kilogram", "About 1390 dollars"], ["Sterling 925", "92.5 percent pure silver"]] },
+  "chatgpt-vs-gemini-vs-claude": { title: "Which AI for which job", headers: ["Job", "Start with"], rows: [["All round help and images", "ChatGPT"], ["Careful writing and long documents", "Claude"], ["Gmail, Docs and YouTube", "Gemini"], ["Lowest paid tier", "Check current plans before paying"]] },
+  "best-ai-for-writing": { title: "Best AI writing pick by job", headers: ["Job", "Start with"], rows: [["Long drafting", "Claude"], ["Fast drafts and ideas", "ChatGPT"], ["Grammar and clarity", "Grammarly"], ["Marketing copy", "Jasper or ChatGPT"]] },
+  "best-ai-for-coding": { title: "Best AI coding pick by workflow", headers: ["Workflow", "Start with"], rows: [["Autocomplete in your editor", "GitHub Copilot"], ["Whole tasks in terminal", "Claude Code"], ["AI first editor", "Cursor"], ["Free start", "Copilot free plan or Cline"]] },
+  "gta-6-price": { title: "GTA 6 price by edition, checked 16 December 2026", headers: ["Edition", "US price"], rows: [["Standard", "79.99 dollars"], ["Ultimate", "99.99 dollars"], ["Ultimate upgrade", "20 dollars"], ["PC", "No price, not announced"]] },
+  "gta-6-pc-release": { title: "GTA 6 PC status, checked 16 December 2026", headers: ["Question", "Status"], rows: [["On PC now", "No, confirmed"], ["PC date announced", "No, confirmed"], ["Early 2027 report", "Reported, not official"], ["PC download offers", "Fake, avoid"]] },
+  "flu-symptoms-2026": { title: "Flu or cold, quick check", headers: ["Sign", "Flu", "Cold"], rows: [["Start", "Sudden", "Slow"], ["Fever", "Common", "Rare in adults"], ["Body aches", "Strong", "Mild"], ["Sneezing", "Sometimes", "Common"]] }
+};
+
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
@@ -64,6 +76,8 @@ export default async function BlogPostPage({ params }) {
         publisher: { "@type": "Organization", name: site.name },
         mainEntityOfPage: url,
         articleSection: post.category,
+        inLanguage: "en",
+        isAccessibleForFree: true,
         keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(", ")
       },
       {
@@ -113,6 +127,15 @@ export default async function BlogPostPage({ params }) {
       </div>
       <SafeImage image={post.images[0]} priority className="heroImage" />
       <p className="directAnswer">{post.directAnswer}</p>
+      {postTables[post.slug] && (
+        <section className="tableBox" aria-label={postTables[post.slug].title}>
+          <h2>{postTables[post.slug].title}</h2>
+          <table>
+            <thead><tr>{postTables[post.slug].headers.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+            <tbody>{postTables[post.slug].rows.map((row) => <tr key={row.join("-")}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>)}</tbody>
+          </table>
+        </section>
+      )}
       <div className="articleBody">
         {post.sections.map((section, index) => (
           <section key={section.heading}>
