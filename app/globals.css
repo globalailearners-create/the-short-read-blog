@@ -109,3 +109,5 @@ main { min-height: 70vh; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.tableBox{overflow-x:auto;margin:1.5rem 0}.tableBox table{width:100%;border-collapse:collapse}.tableBox th,.tableBox td{border:1px solid #ddd;padding:.6rem;text-align:left}.tableBox th{background:#f6f1e7}
