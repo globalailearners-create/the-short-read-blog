@@ -21,7 +21,7 @@ export default function Page() {
       <h1>Contact</h1>
       <p className="meta">Updated 16 December 2026</p>
       <h2>Contact The Short Read</h2>
-      <p>Contact email placeholder: replace this line with the real contact email before publishing. Website: https://the-short-read-blog.vercel.app.</p>
+      <p>Contact email: globalailearners@gmail.com. Website: https://the-short-read-blog.vercel.app.</p>
       <p>For corrections, include the article title, the exact claim, and a reliable source showing the correct fact. Correction requests with evidence are reviewed first.</p>
       <h2>What to send</h2>
       <p>Send source updates for prices, product details, health guidance and game news. Send image credit questions with the page address and picture caption.</p>
