@@ -25,7 +25,7 @@ export default function Page() {
       <p>The site has no signup and no newsletter. Readers return because prices, tools and game news are updated, not because an inbox is filled.</p>
       <h2>How articles are made</h2>
       <p>Topics come from real searches people type, including gold rate today, GTA 6 price, ChatGPT vs Gemini vs Claude, flu symptoms and how to sleep better. Claims are checked against named sources, dated, and corrected when facts change.</p>
-      <p>Editor name placeholder: replace this line with the real editor name before publishing. Contact email placeholder: replace this line with the real contact email before publishing. Website: https://the-short-read-blog.vercel.app.</p>
+      <p>Editor name placeholder: replace this line with the real editor name before publishing. Contact email: globalailearners@gmail.com. Website: https://the-short-read-blog.vercel.app.</p>
       <h2>What readers can expect</h2>
       <p>Direct answers at the top. Plain words. Pictures with captions and credits. Sources named. No fake statistics, fake reviews or ranking promises.</p>
       <p>Money and health pages are general information. They are not personal financial or medical advice.</p>
