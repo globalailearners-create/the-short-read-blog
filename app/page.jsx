@@ -35,12 +35,12 @@ export default function HomePage() {
           Near 43 dollars an ounce. Last checked 16 December 2026.
         </div>
         <div>
-          <strong>GTA 6 latest</strong>
-          Out on PS5 and Xbox. PC release is not confirmed.
+          <strong>Instagram check</strong>
+          Is Instagram down today? Check fast before you reinstall.
         </div>
         <div>
           <strong>AI tool of the week</strong>
-          ChatGPT vs Gemini vs Claude, picked by job.
+          Gemini vs ChatGPT, picked by job. Checked 18 December 2026.
         </div>
       </section>
 
@@ -71,7 +71,7 @@ export default function HomePage() {
       <section className="section" aria-labelledby="latestTitle">
         <div className="sectionHead">
           <h2 id="latestTitle">Latest short reads</h2>
-          <p className="meta">Updated {formatDate("2026-12-16")}</p>
+          <p className="meta">Updated {formatDate("2026-12-18")}</p>
         </div>
         <div className="articleGrid">
           {posts.slice(1).map((post) => (
