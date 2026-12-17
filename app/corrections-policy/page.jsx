@@ -24,7 +24,7 @@ export default function Page() {
       <p>When a factual error is confirmed, the article is corrected and the updated date changes. Important changes are noted on the page in plain words.</p>
       <p>Small spelling or formatting fixes may be made without a public note. Claims about price, health, safety or product availability receive a visible update note.</p>
       <h2>Report an error</h2>
-      <p>Use the Contact page and include the article title, exact claim and a reliable source. Contact email placeholder: replace before publishing.</p>
+      <p>Use the Contact page and include the article title, exact claim and a reliable source. Contact email: globalailearners@gmail.com.</p>
       <p>We do not remove accurate information because it is unpopular. We correct information when evidence shows it is wrong or out of date.</p>
       <p>
         Read next: <Link href="/">Latest short reads</Link> · <Link href="/about">About Us</Link> · 
