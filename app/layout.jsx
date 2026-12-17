@@ -48,6 +48,9 @@ export const metadata = {
     description: site.description
   },
   alternates: { canonical: "/" },
+  verification: {
+    google: "Urw6Gi8aWWjoV1CwbdNVKY5V-e444lVh6041t6_2ucM"
+  },
   category: "Blog"
 };
 
