@@ -16,6 +16,9 @@ const postTables = {
   "gta-6-pc-release": { title: "GTA 6 PC status, checked 16 December 2026", headers: ["Question", "Status"], rows: [["On PC now", "No, confirmed"], ["PC date announced", "No, confirmed"], ["Early 2027 report", "Reported, not official"], ["PC download offers", "Fake, avoid"]] },
   "gemini-vs-chatgpt": { title: "Gemini vs ChatGPT by job, checked 18 December 2026", headers: ["Job", "Start with"], rows: [["Writing and everyday help", "ChatGPT first, Gemini close test"], ["Coding", "Test both on your own bug"], ["Research and study", "Gemini for Google files, ChatGPT for mixed tasks"], ["Images and voice", "ChatGPT first"], ["Video and Android", "Gemini first, check plan and region"], ["Price and free plan", "Check official pricing before paying"]] },
   "is-instagram-down-today": { title: "Instagram down check, checked 18 December 2026", headers: ["Sign", "Likely meaning"], rows: [["Downdetector reports spike fast", "Possible wider outage, wait"], ["Works on mobile data only", "WiFi or provider problem"], ["Works with VPN off", "VPN route problem"], ["Only one account fails", "Account warning or limit"], ["Feed works, actions blocked", "Temporary account restriction"]] },
+  "best-free-ai-tools-for-students": { title: "Student AI deals, checked 18 December 2026", headers: ["Tool", "Student offer", "Watch out"], rows: [["Google AI Pro", "Free year for eligible United States students", "Redeem by 31 December 2026"], ["Google AI Plus", "Available in more than 140 markets", "Check local student terms"], ["GitHub Copilot Student", "Free for verified student developers", "School proof required"], ["Perplexity Education Pro", "Listed at 10 dollars for eligible students", "Confirm current price"], ["ChatGPT", "Student offer closed 31 October", "Free plan still useful"], ["Claude", "No individual student discount found", "Check official pricing"]] },
+  "ai-answering-service-cost": { title: "AI answering cost models, checked 18 December 2026", headers: ["Model", "Best for", "Risk"], rows: [["Per minute", "Low or uneven call volume", "Long calls raise the bill"], ["Per call", "Similar short calls", "Spam calls may count"], ["Flat monthly", "Steady volume and after hours cover", "Caps and overage rates"], ["Setup fee", "Scripts, booking and integrations", "Paid change work later"], ["Human handoff", "Urgent or high value calls", "Transfer rules must be tested"]] },
+  "best-crm-for-small-business": { title: "Best CRM pick by job, checked 18 December 2026", headers: ["Business type", "Start with", "Check first"], rows: [["Solo owner", "Simple free CRM plan", "Mobile app and reminders"], ["Sales team", "HubSpot, Pipedrive or Zoho CRM pilot", "Pipeline, reports, permissions"], ["Automation heavy firm", "CRM with workflow automation", "Run limits and seat pricing"], ["Marketing plus sales", "HubSpot style all in one stack", "Renewal pricing"], ["Broad business apps", "Zoho style app suite", "Import and export quality"]] },
   "flu-symptoms-2026": { title: "Flu or cold, quick check", headers: ["Sign", "Flu", "Cold"], rows: [["Start", "Sudden", "Slow"], ["Fever", "Common", "Rare in adults"], ["Body aches", "Strong", "Mild"], ["Sneezing", "Sometimes", "Common"]] }
 };
 
@@ -106,7 +109,8 @@ export default async function BlogPostPage({ params }) {
     ]
   };
   return (
-    <article className="narrow articlePage">
+    <div className="articleLayout">
+    <article className="articlePage">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -191,5 +195,30 @@ export default async function BlogPostPage({ params }) {
       </div>
       <RelatedPosts posts={related} />
     </article>
+    <aside className="stickyRail" aria-label="Next read and related posts">
+      {next && (
+        <section className="railBox">
+          <p className="kicker"><span>Next read</span></p>
+          <h2><Link href={"/blog/" + next.slug}>{next.title}</Link></h2>
+          <p>{next.summary}</p>
+          <Link className="readLink" href={"/blog/" + next.slug}>Read next</Link>
+        </section>
+      )}
+      <section className="railBox">
+        <p className="kicker"><span>Keep reading</span></p>
+        <ul className="railList">
+          {related.map((item) => (
+            <li key={item.slug}>
+              <Link href={"/blog/" + item.slug}>{item.title}</Link>
+              <span>{item.category} · {item.readTime}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <div className="adSlot railAd" aria-label="Advertisement space reserved">
+        Advertisement space reserved.
+      </div>
+    </aside>
+    </div>
   );
 }
