@@ -2,41 +2,83 @@ import Link from "next/link";
 import ArticleCard from "../components/ArticleCard";
 import SafeImage from "../components/SafeImage";
 import SearchBox from "../components/SearchBox";
-import { formatDate, posts } from "../lib/posts";
+import { formatDate, getPost, posts } from "../lib/posts";
 
 export const metadata = {
-  title: "The Short Read | Gold Rate, GTA 6 Price, AI Tools and Health Answers",
+  title: "The Short Read | Gold Rate, AI Tools, Business Software and GTA 6 Answers",
   description:
-    "Short valuable articles on gold rate today, GTA 6 price, ChatGPT vs Gemini vs Claude, flu symptoms, sleep, groceries and home storage. Clear answers, updated often.",
+    "Short valuable articles on gold rate today, best free AI tools for students, AI answering service cost, best CRM for small business, GTA 6 price and health answers.",
   alternates: { canonical: "/" }
 };
 
 export default function HomePage() {
-  const featured = posts[0];
-  const startHere = [posts[0], posts[3], posts[6], posts[9], posts[2]];
-  const weeklyPicks = [posts[1], posts[4], posts[7], posts[10], posts[11]];
+  const featured = getPost("best-free-ai-tools-for-students") || posts[0];
+  const trending = [
+    "best-free-ai-tools-for-students",
+    "ai-answering-service-cost",
+    "best-crm-for-small-business",
+    "gemini-vs-chatgpt",
+    "gold-rate-today",
+    "is-instagram-down-today"
+  ].map(getPost).filter(Boolean);
+  const latest = [...posts].reverse();
+  const startHere = [
+    "best-free-ai-tools-for-students",
+    "gemini-vs-chatgpt",
+    "gold-rate-today",
+    "gta-6-price",
+    "how-to-sleep-better"
+  ].map(getPost).filter(Boolean);
+  const weeklyPicks = [
+    "ai-answering-service-cost",
+    "best-crm-for-small-business",
+    "silver-price-today",
+    "best-ai-for-coding",
+    "save-money-on-groceries"
+  ].map(getPost).filter(Boolean);
   return (
     <div className="wrap">
-      <section className="masthead">
-        <h1>The Short Read</h1>
-        <p>
-          Short reads. Real answers. Prices, AI tools, games, health and home life explained
-          in about three minutes, with updates worth bookmarking.
-        </p>
+      <section className="hero">
+        <div className="heroText">
+          <p className="kicker"><span>Updated daily</span><span>Checked 18 December 2026</span></p>
+          <h1>The Short Read</h1>
+          <p className="heroLead">
+            Real answers in about three minutes. Money prices, AI tools, business software,
+            games, health and home life, checked against sources and updated when facts change.
+          </p>
+          <div className="heroActions">
+            <Link className="heroButton" href={"/blog/" + featured.slug}>Read the student AI guide</Link>
+            <Link className="heroGhost" href="/category/money">Money answers</Link>
+            <Link className="heroGhost" href="/category/ai-and-tech">AI tools</Link>
+          </div>
+          <p className="meta">No signup. No newsletter. Clear verdicts, tables, checklists and sources.</p>
+        </div>
+        <Link className="heroMedia" href={"/blog/" + featured.slug} aria-label={featured.title}>
+          <SafeImage image={featured.images[0]} priority />
+        </Link>
+      </section>
+
+      <section className="trendingStrip" aria-label="Trending now">
+        <strong>Trending now</strong>
+        <nav aria-label="Trending posts">
+          {trending.map((post) => (
+            <Link key={post.slug} href={"/blog/" + post.slug}>{post.primaryKeyword}</Link>
+          ))}
+        </nav>
       </section>
 
       <section className="todayStrip" aria-label="Today updates">
         <div>
+          <strong>Student deadline</strong>
+          Google AI Pro student offer redeem by 31 December 2026 if eligible.
+        </div>
+        <div>
+          <strong>Business software</strong>
+          AI answering cost and CRM picks for owners, checked 18 December 2026.
+        </div>
+        <div>
           <strong>Gold today</strong>
           Near 3700 dollars an ounce. Last checked 16 December 2026.
-        </div>
-        <div>
-          <strong>Silver today</strong>
-          Near 43 dollars an ounce. Last checked 16 December 2026.
-        </div>
-        <div>
-          <strong>Instagram check</strong>
-          Is Instagram down today? Check fast before you reinstall.
         </div>
         <div>
           <strong>AI tool of the week</strong>
@@ -46,7 +88,7 @@ export default function HomePage() {
 
       <article className="featured">
         <Link href={"/blog/" + featured.slug} aria-label={featured.title}>
-          <SafeImage image={featured.images[0]} priority />
+          <SafeImage image={featured.images[1]} priority />
         </Link>
         <div>
           <p className="kicker">
@@ -66,6 +108,30 @@ export default function HomePage() {
         </div>
       </article>
 
+      <section className="section" aria-labelledby="rpmTitle">
+        <div className="sectionHead">
+          <h2 id="rpmTitle">Money, AI tools and business</h2>
+          <p className="meta">High value topics, plain answers</p>
+        </div>
+        <div className="topicGrid">
+          <div>
+            <h3><Link href="/category/money">Money</Link></h3>
+            <p>Gold rate, silver price, grocery savings and CRM buying guides with checked dates.</p>
+            <Link className="readLink" href="/blog/best-crm-for-small-business">Best CRM guide</Link>
+          </div>
+          <div>
+            <h3><Link href="/category/ai-and-tech">AI tools</Link></h3>
+            <p>Student deals, Gemini vs ChatGPT, writing and coding picks tested by real weekly jobs.</p>
+            <Link className="readLink" href="/blog/best-free-ai-tools-for-students">Student AI deals</Link>
+          </div>
+          <div>
+            <h3>Business</h3>
+            <p>Answering services, missed call return and software costs for small firms that need every lead.</p>
+            <Link className="readLink" href="/blog/ai-answering-service-cost">AI answering cost</Link>
+          </div>
+        </div>
+      </section>
+
       <SearchBox />
 
       <section className="section" aria-labelledby="latestTitle">
@@ -74,7 +140,7 @@ export default function HomePage() {
           <p className="meta">Updated {formatDate("2026-12-18")}</p>
         </div>
         <div className="articleGrid">
-          {posts.slice(1).map((post) => (
+          {latest.map((post) => (
             <ArticleCard key={post.slug} post={post} />
           ))}
         </div>
@@ -106,7 +172,7 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-          <p>Bookmark this page. Prices, game news and AI picks are refreshed here first.</p>
+          <p>Bookmark this page. Prices, student deals, software costs and AI picks are refreshed here first.</p>
         </div>
       </section>
 
