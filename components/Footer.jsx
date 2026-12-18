@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categories, site } from "../lib/posts";
+import { categories, getPost, site } from "../lib/posts";
 
 export default function Footer() {
   return (
@@ -17,6 +17,15 @@ export default function Footer() {
               {category.name}
             </Link>
           ))}
+        </nav>
+        <nav aria-label="Trending now">
+          <h2>Trending now</h2>
+          {["best-free-ai-tools-for-students", "ai-answering-service-cost", "best-crm-for-small-business", "gemini-vs-chatgpt"].map((slug) => {
+            const post = getPost(slug);
+            return post ? (
+              <Link key={slug} href={"/blog/" + slug}>{post.title}</Link>
+            ) : null;
+          })}
         </nav>
         <nav aria-label="Essential pages">
           <h2>Essential</h2>
