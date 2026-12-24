@@ -7,8 +7,8 @@ import { formatDate, getPost, posts, relatedPosts, site } from "../../../lib/pos
 
 
 const postTables = {
-  "gold-rate-today": { title: "Gold units at a glance, checked 16 December 2026", headers: ["Unit", "What to check"], rows: [["Troy ounce", "World price near 3700 dollars"], ["Gram", "Divide ounce price by 31.1"], ["Tola", "11.66 grams, used in Pakistan and India"], ["Making charges", "Always extra, ask before buying"]] },
-  "silver-price-today": { title: "Silver units at a glance, checked 16 December 2026", headers: ["Unit", "What to check"], rows: [["Troy ounce", "World price near 43 dollars"], ["Gram", "About 1.40 dollars"], ["Kilogram", "About 1390 dollars"], ["Sterling 925", "92.5 percent pure silver"]] },
+  "gold-rate-today": { title: "Gold units at a glance, checked 24 December 2026", headers: ["Unit", "What to check"], rows: [["Troy ounce", "World price near 3610 dollars"], ["Gram", "About 116 dollars, ounce price divided by 31.1"], ["Tola", "11.66 grams, used in Pakistan and India"], ["Making charges", "Always extra, ask before buying"]] },
+  "silver-price-today": { title: "Silver units at a glance, checked 24 December 2026", headers: ["Unit", "What to check"], rows: [["Troy ounce", "World price near 41.7 dollars"], ["Gram", "About 1.34 dollars"], ["Kilogram", "About 1340 dollars"], ["Sterling 925", "92.5 percent pure silver"]] },
   "chatgpt-vs-gemini-vs-claude": { title: "Which AI for which job", headers: ["Job", "Start with"], rows: [["All round help and images", "ChatGPT"], ["Careful writing and long documents", "Claude"], ["Gmail, Docs and YouTube", "Gemini"], ["Lowest paid tier", "Check current plans before paying"]] },
   "best-ai-for-writing": { title: "Best AI writing pick by job", headers: ["Job", "Start with"], rows: [["Long drafting", "Claude"], ["Fast drafts and ideas", "ChatGPT"], ["Grammar and clarity", "Grammarly"], ["Marketing copy", "Jasper or ChatGPT"]] },
   "best-ai-for-coding": { title: "Best AI coding pick by workflow", headers: ["Workflow", "Start with"], rows: [["Autocomplete in your editor", "GitHub Copilot"], ["Whole tasks in terminal", "Claude Code"], ["AI first editor", "Cursor"], ["Free start", "Copilot free plan or Cline"]] },
@@ -79,7 +79,8 @@ export default async function BlogPostPage({ params }) {
         dateModified: post.updated,
         author: { "@type": "Organization", name: post.author },
         publisher: { "@type": "Organization", name: site.name },
-        mainEntityOfPage: url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        url,
         articleSection: post.category,
         inLanguage: "en",
         isAccessibleForFree: true,
