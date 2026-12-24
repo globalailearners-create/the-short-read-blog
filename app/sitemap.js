@@ -2,6 +2,7 @@ import { categories, posts, site } from "../lib/posts";
 
 export default function sitemap() {
   const base = site.url.replace(/\/$/, "");
+  const latestUpdate = posts.map((post) => post.updated).sort().at(-1);
   const staticPages = [
     "",
     "/about",
@@ -14,13 +15,19 @@ export default function sitemap() {
     "/corrections-policy"
   ].map((path) => ({
     url: base + path,
-    lastModified: new Date("2026-12-16"),
+    lastModified: new Date(path === "" ? latestUpdate : "2026-12-16"),
     changeFrequency: path === "" ? "daily" : "monthly",
     priority: path === "" ? 1 : 0.5
   }));
   const categoryPages = categories.map((category) => ({
     url: base + "/category/" + category.slug,
-    lastModified: new Date("2026-12-16"),
+    lastModified: new Date(
+      posts
+        .filter((post) => post.categorySlug === category.slug)
+        .map((post) => post.updated)
+        .sort()
+        .at(-1) || "2026-12-16"
+    ),
     changeFrequency: "weekly",
     priority: 0.8
   }));

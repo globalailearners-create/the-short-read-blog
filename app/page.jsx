@@ -8,7 +8,33 @@ export const metadata = {
   title: "The Short Read | Gold Rate, AI Tools, Business Software and GTA 6 Answers",
   description:
     "Short valuable articles on gold rate today, best free AI tools for students, AI answering service cost, best CRM for small business, GTA 6 price and health answers.",
-  alternates: { canonical: "/" }
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "The Short Read",
+    title: "The Short Read | Gold Rate, AI Tools, Business Software and GTA 6 Answers",
+    description:
+      "Short valuable articles on gold rate today, best free AI tools for students, AI answering service cost, best CRM for small business, GTA 6 price and health answers.",
+    url: "https://the-short-read-blog.vercel.app",
+    locale: "en_US",
+    images: [
+      {
+        url: "https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        width: 1400,
+        height: 900,
+        alt: "Gold rate today with gold necklace jewellery"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Short Read | Gold Rate, AI Tools, Business Software and GTA 6 Answers",
+    description:
+      "Short valuable articles on gold rate today, best free AI tools for students, AI answering service cost, best CRM for small business, GTA 6 price and health answers.",
+    images: [
+      "https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1400"
+    ]
+  }
 };
 
 export default function HomePage() {
@@ -40,7 +66,7 @@ export default function HomePage() {
     <div className="wrap">
       <section className="hero">
         <div className="heroText">
-          <p className="kicker"><span>Updated daily</span><span>Checked 18 December 2026</span></p>
+          <p className="kicker"><span>Updated daily</span><span>Checked 24 December 2026</span></p>
           <h1>The Short Read</h1>
           <p className="heroLead">
             Real answers in about three minutes. Money prices, AI tools, business software,
@@ -78,7 +104,7 @@ export default function HomePage() {
         </div>
         <div>
           <strong>Gold today</strong>
-          Near 3700 dollars an ounce. Last checked 16 December 2026.
+          Near 3610 dollars an ounce. Last checked 24 December 2026.
         </div>
         <div>
           <strong>AI tool of the week</strong>
@@ -137,7 +163,7 @@ export default function HomePage() {
       <section className="section" aria-labelledby="latestTitle">
         <div className="sectionHead">
           <h2 id="latestTitle">Latest short reads</h2>
-          <p className="meta">Updated {formatDate("2026-12-18")}</p>
+          <p className="meta">Updated {formatDate(latest[0].updated)}</p>
         </div>
         <div className="articleGrid">
           {latest.map((post) => (

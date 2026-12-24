@@ -41,14 +41,24 @@ export const metadata = {
     title: "The Short Read",
     description: site.description,
     url: site.url,
-    locale: "en_US"
+    locale: "en_US",
+    images: [
+      {
+        url: "https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        width: 1400,
+        height: 900,
+        alt: "Gold rate today with gold necklace jewellery"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
     title: "The Short Read",
-    description: site.description
+    description: site.description,
+    images: [
+      "https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1400"
+    ]
   },
-  alternates: { canonical: "/" },
   verification: {
     google: "Urw6Gi8aWWjoV1CwbdNVKY5V-e444lVh6041t6_2ucM"
   },
