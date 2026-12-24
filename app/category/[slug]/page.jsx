@@ -11,17 +11,28 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const category = getCategory(slug);
   if (!category) return {};
+  const description = category.intro.split(". ")[0] + ".";
+  const firstPost = postsByCategory(slug)[0];
   return {
     title: category.name + " Short Reads",
-    description:
-      category.intro,
+    description,
     alternates: { canonical: "/category/" + category.slug },
     openGraph: {
       title: category.name + " | The Short Read",
-      description: "Short valuable " + category.name + " articles with clear answers.",
+      description,
       url: site.url + "/category/" + category.slug,
       siteName: site.name,
-      type: "website"
+      type: "website",
+      locale: "en_US",
+      images: firstPost
+        ? [{ url: firstPost.images[0].src, width: 1400, height: 900, alt: firstPost.images[0].alt }]
+        : []
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: category.name + " | The Short Read",
+      description,
+      images: firstPost ? [firstPost.images[0].src] : []
     }
   };
 }
