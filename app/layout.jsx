@@ -63,7 +63,7 @@ export const metadata = {
     google: "Urw6Gi8aWWjoV1CwbdNVKY5V-e444lVh6041t6_2ucM"
   },
   other: {
-    "google-adsense-account": "ca-pub-7752803265538073"
+    "google-adsense-account": "ca-pub-1295115061334425"
   },
   category: "Blog"
 };
@@ -96,7 +96,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <Script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7752803265538073" crossOrigin="anonymous" strategy="afterInteractive" />
+        <Script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1295115061334425" crossOrigin="anonymous" strategy="afterInteractive" />
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-BHN75VEJ2T" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-BHN75VEJ2T');`}
