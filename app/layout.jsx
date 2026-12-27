@@ -96,9 +96,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <Script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1295115061334425" crossOrigin="anonymous" strategy="afterInteractive" />
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-BHN75VEJ2T" strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1295115061334425" crossOrigin="anonymous" strategy="afterInteractive" crossOrigin='anonymous'" crossOrigin='anonymous' crossOrigin="anonymous" />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-BHN75VEJ2T" strategy="afterInteractive" crossOrigin='anonymous'" crossOrigin='anonymous' crossOrigin="anonymous" />
+        <Script id="google-analytics" strategy="afterInteractive" crossOrigin='anonymous'" crossOrigin='anonymous' crossOrigin="anonymous">
           {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-BHN75VEJ2T');`}
         </Script>
         <script
