@@ -36,7 +36,7 @@ export default function sitemap() {
     lastModified: new Date(post.updated),
     changeFrequency: "weekly",
     priority: 0.9,
-    images: (post.images || []).map((image) => image.src.startsWith("http") ? image.src : base + image.src)
+    images: (post.images || []).map((image) => (image.src.startsWith("http") ? image.src : base + image.src).split("?")[0])
   }));
   return [...staticPages, ...categoryPages, ...postPages];
 }
