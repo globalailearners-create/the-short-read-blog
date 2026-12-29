@@ -15,7 +15,7 @@ export default function sitemap() {
     "/corrections-policy"
   ].map((path) => ({
     url: base + path,
-    lastModified: new Date(path === "" ? latestUpdate : "2026-12-16"),
+    lastModified: new Date(path === "" ? latestUpdate : (path === "/about" || path === "/privacy" ? "2026-12-26" : "2026-12-16")),
     changeFrequency: path === "" ? "daily" : "monthly",
     priority: path === "" ? 1 : 0.5
   }));
@@ -35,7 +35,8 @@ export default function sitemap() {
     url: base + "/blog/" + post.slug,
     lastModified: new Date(post.updated),
     changeFrequency: "weekly",
-    priority: 0.9
+    priority: 0.9,
+    images: (post.images || []).map((image) => image.src.startsWith("http") ? image.src : base + image.src)
   }));
   return [...staticPages, ...categoryPages, ...postPages];
 }

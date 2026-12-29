@@ -66,7 +66,7 @@ export default function HomePage() {
     <div className="wrap">
       <section className="hero">
         <div className="heroText">
-          <p className="kicker"><span>Updated daily</span><span>Checked 24 December 2026</span></p>
+          <p className="kicker"><span>Updated daily</span><span>Checked 25 December 2026</span></p>
           <h1>The Short Read</h1>
           <p className="heroLead">
             Real answers in about three minutes. Money prices, AI tools, business software,
@@ -104,7 +104,7 @@ export default function HomePage() {
         </div>
         <div>
           <strong>Gold today</strong>
-          Near 3610 dollars an ounce. Last checked 24 December 2026.
+          Near 3637 dollars an ounce. Last checked 26 December 2026.
         </div>
         <div>
           <strong>AI tool of the week</strong>
