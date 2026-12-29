@@ -20,7 +20,7 @@ export default function Footer() {
         </nav>
         <nav aria-label="Trending now">
           <h2>Trending now</h2>
-          {["best-free-ai-tools-for-students", "ai-answering-service-cost", "best-crm-for-small-business", "gemini-vs-chatgpt"].map((slug) => {
+          {["flu-contagious-period-2026-timeline", "return-christmas-gift-without-receipt-2026", "social-security-cola-2027-january-payment-calculator", "gold-rate-today"].map((slug) => {
             const post = getPost(slug);
             return post ? (
               <Link key={slug} href={"/blog/" + slug}>{post.title}</Link>
