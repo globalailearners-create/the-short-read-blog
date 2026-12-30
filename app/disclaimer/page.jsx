@@ -1,15 +1,13 @@
 import Link from "next/link";
+import { pageMetadata } from "../../lib/metadata";
 
-export const metadata = {
-  title: "Disclaimer",
-  description: "Disclaimer for The Short Read covering money, health, product prices, external links and general information.",
-  alternates: { canonical: "/disclaimer" },
-  openGraph: {
-    title: "Disclaimer | The Short Read",
-    description: "Disclaimer for The Short Read covering money, health, product prices, external links and general information.",
-    type: "website"
-  }
-};
+export const metadata = pageMetadata({
+  title: "Disclaimer for Money and Health Guides",
+  description: "Read the disclaimer for The Short Read money, health, product price, external link and general information content.",
+  path: "/disclaimer",
+  image: "/images/pages/disclaimer.webp",
+  imageAlt: "Disclaimer for Money and Health Guides"
+});
 
 export default function Page() {
   return (
