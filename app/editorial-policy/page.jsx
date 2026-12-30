@@ -1,15 +1,13 @@
 import Link from "next/link";
+import { pageMetadata } from "../../lib/metadata";
 
-export const metadata = {
-  title: "Editorial Policy",
-  description: "Editorial Policy for The Short Read, including topic choice, sourcing, updates, advertising separation and human review.",
-  alternates: { canonical: "/editorial-policy" },
-  openGraph: {
-    title: "Editorial Policy | The Short Read",
-    description: "Editorial Policy for The Short Read, including topic choice, sourcing, updates, advertising separation and human review.",
-    type: "website"
-  }
-};
+export const metadata = pageMetadata({
+  title: "Editorial Policy and Sourcing Standards",
+  description: "Read how The Short Read chooses topics, checks sources, updates articles, separates advertising and reviews corrections.",
+  path: "/editorial-policy",
+  image: "/images/pages/editorial-policy.webp",
+  imageAlt: "Editorial Policy and Sourcing Standards"
+});
 
 export default function Page() {
   return (
