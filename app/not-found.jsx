@@ -1,8 +1,14 @@
 import Link from "next/link";
+import { pageMetadata } from "../lib/metadata";
 
 export const metadata = {
-  title: "Page Not Found",
-  description: "This page could not be found on The Short Read.",
+  ...pageMetadata({
+    title: "Page Not Found on The Short Read Website",
+    description: "This page could not be found on The Short Read. Return home or start with a popular practical guide instead.",
+    path: "/not-found",
+    image: "/images/pages/not-found.webp",
+    imageAlt: "Page not found on The Short Read"
+  }),
   robots: { index: false, follow: true }
 };
 
