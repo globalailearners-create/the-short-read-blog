@@ -1,15 +1,13 @@
 import Link from "next/link";
+import { pageMetadata } from "../../lib/metadata";
 
-export const metadata = {
-  title: "Corrections Policy",
-  description: "Corrections Policy for The Short Read, including how errors are reported, checked and updated on articles.",
-  alternates: { canonical: "/corrections-policy" },
-  openGraph: {
-    title: "Corrections Policy | The Short Read",
-    description: "Corrections Policy for The Short Read, including how errors are reported, checked and updated on articles.",
-    type: "website"
-  }
-};
+export const metadata = pageMetadata({
+  title: "Corrections Policy and Error Reporting",
+  description: "Learn how The Short Read receives, checks and publishes corrections when prices, dates, rules or facts change.",
+  path: "/corrections-policy",
+  image: "/images/pages/corrections-policy.webp",
+  imageAlt: "Corrections Policy and Error Reporting"
+});
 
 export default function Page() {
   return (
