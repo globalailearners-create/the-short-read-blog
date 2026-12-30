@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleCard from "../../../components/ArticleCard";
-import { categories, getCategory, postsByCategory, site } from "../../../lib/posts";
+import { categories, getCategory, postsByCategory } from "../../../lib/posts";
+import { pageMetadata } from "../../../lib/metadata";
 
 export function generateStaticParams() {
   return categories.map((category) => ({ slug: category.slug }));
@@ -11,30 +12,17 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const category = getCategory(slug);
   if (!category) return {};
-  const description = category.intro.split(". ")[0] + ".";
   const firstPost = postsByCategory(slug)[0];
-  return {
-    title: category.name + " Short Reads",
+  let description = category.intro.split(". ")[0] + ".";
+  if (description.length < 90) description += " Browse checked guides, tables and checklists in this section.";
+  if (description.length > 140) description = description.slice(0, 140).replace(/\s+\S*$/, "") + ".";
+  return pageMetadata({
+    title: category.name + " Guides and Practical Answers",
     description,
-    alternates: { canonical: "/category/" + category.slug },
-    openGraph: {
-      title: category.name + " | The Short Read",
-      description,
-      url: site.url + "/category/" + category.slug,
-      siteName: site.name,
-      type: "website",
-      locale: "en_US",
-      images: firstPost
-        ? [{ url: firstPost.images[0].src, width: 1400, height: 900, alt: firstPost.images[0].alt }]
-        : []
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: category.name + " | The Short Read",
-      description,
-      images: firstPost ? [firstPost.images[0].src] : []
-    }
-  };
+    path: "/category/" + category.slug,
+    image: firstPost ? firstPost.images[0].src : "/images/pages/home.webp",
+    imageAlt: firstPost ? firstPost.images[0].alt : category.name + " guides"
+  });
 }
 
 export default async function CategoryPage({ params }) {
@@ -52,6 +40,7 @@ export default async function CategoryPage({ params }) {
         <p className="meta">{categoryPosts.length} short reads</p>
       </div>
       <p>{category.intro}</p>
+      <h2>{category.name} guides</h2>
       <div className="articleGrid">
         {categoryPosts.map((post, index) => (
           <ArticleCard key={post.slug} post={post} priority={index === 0} />
