@@ -1,15 +1,13 @@
 import Link from "next/link";
+import { pageMetadata } from "../../lib/metadata";
 
-export const metadata = {
-  title: "Contact",
-  description: "Contact The Short Read for corrections, source updates, image credit questions and business enquiries.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact | The Short Read",
-    description: "Contact The Short Read for corrections, source updates, image credit questions and business enquiries.",
-    type: "website"
-  }
-};
+export const metadata = pageMetadata({
+  title: "Contact The Short Read for Corrections",
+  description: "Contact The Short Read for corrections, source updates, image credit questions and business enquiries with evidence attached.",
+  path: "/contact",
+  image: "/images/pages/contact.webp",
+  imageAlt: "Contact The Short Read for Corrections"
+});
 
 export default function Page() {
   return (
@@ -21,7 +19,7 @@ export default function Page() {
       <h1>Contact</h1>
       <p className="meta">Updated 16 December 2026</p>
       <h2>Contact The Short Read</h2>
-      <p>Contact email: globalailearners@gmail.com. Website: https://the-short-read-blog.vercel.app.</p>
+      <p>Contact email: globalailearners@gmail.com. Use the email address above for corrections and source updates.</p>
       <p>For corrections, include the article title, the exact claim, and a reliable source showing the correct fact. Correction requests with evidence are reviewed first.</p>
       <h2>What to send</h2>
       <p>Send source updates for prices, product details, health guidance and game news. Send image credit questions with the page address and picture caption.</p>
