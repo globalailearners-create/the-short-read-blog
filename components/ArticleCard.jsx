@@ -6,7 +6,7 @@ export default function ArticleCard({ post, priority = false }) {
   return (
     <article className="articleRow">
       <Link href={"/blog/" + post.slug} className="rowImage" aria-label={post.title}>
-        <SafeImage image={post.images[0]} priority={priority} />
+        <span className="srOnly">{post.title}</span><SafeImage image={post.images[0]} priority={priority} sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1120px) 46vw, 520px" />
       </Link>
       <div className="rowText">
         <p className="kicker">
@@ -21,7 +21,7 @@ export default function ArticleCard({ post, priority = false }) {
           Updated {formatDate(post.updated)} · {post.series}
         </p>
         <Link className="readLink" href={"/blog/" + post.slug}>
-          Read article
+          Read {post.title}
         </Link>
       </div>
     </article>
