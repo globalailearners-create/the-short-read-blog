@@ -1,0 +1,19 @@
+name: Unzip public images
+on:
+  push:
+    paths:
+      - vercel-public-images.zip
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o vercel-public-images.zip && rm vercel-public-images.zip
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add public
+          git commit -m "Fix SEO issues and blurred images" || exit 0
+          git push
