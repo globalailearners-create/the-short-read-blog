@@ -7,8 +7,8 @@ const securityHeaders = [
       "form-action 'self'",
       "frame-ancestors 'none'",
       "object-src 'none'",
-      "img-src 'self' data: https://images.pexels.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com",
-      "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net",
+      "img-src 'self' data: https://images.pexels.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.google-analytics.com https://analytics.google.com https://vitals.vercel-insights.com",
+      "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://www.googletagmanager.com https://va.vercel-scripts.com",
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",
       "connect-src 'self' https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com",
@@ -28,6 +28,7 @@ const securityHeaders = [
     value: "max-age=63072000; includeSubDomains; preload"
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Resource-Policy", value: "same-site" },
   { key: "X-DNS-Prefetch-Control", value: "on" }
 ];
 
