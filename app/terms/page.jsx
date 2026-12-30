@@ -1,15 +1,13 @@
 import Link from "next/link";
+import { pageMetadata } from "../../lib/metadata";
 
-export const metadata = {
-  title: "Terms and Conditions",
-  description: "Terms and Conditions for using The Short Read, including content use, liability, comments and changes.",
-  alternates: { canonical: "/terms" },
-  openGraph: {
-    title: "Terms and Conditions | The Short Read",
-    description: "Terms and Conditions for using The Short Read, including content use, liability, comments and changes.",
-    type: "website"
-  }
-};
+export const metadata = pageMetadata({
+  title: "Terms and Conditions for The Short Read",
+  description: "Read the terms for using The Short Read, including content use, liability, comments, updates and reader responsibilities.",
+  path: "/terms",
+  image: "/images/pages/terms.webp",
+  imageAlt: "Terms and Conditions for The Short Read"
+});
 
 export default function Page() {
   return (
