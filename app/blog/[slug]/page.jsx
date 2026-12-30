@@ -40,7 +40,7 @@ export async function generateMetadata({ params }) {
     title: { absolute: post.title },
     description: post.metaDescription,
     keywords: [post.primaryKeyword, ...post.secondaryKeywords],
-    authors: [{ name: post.author }],
+    authors: [{ name: post.author || site.author }],
     alternates: { canonical: url },
     openGraph: {
       type: "article",
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }) {
       locale: "en_US",
       publishedTime: post.published,
       modifiedTime: post.updated,
-      authors: [post.author],
+      authors: [post.author || site.author],
       section: post.category,
       tags: [post.primaryKeyword, ...post.secondaryKeywords],
       images: [{ url: post.images[0].src.startsWith("http") ? post.images[0].src : site.url + post.images[0].src, width: post.images[0].width || 1200, height: post.images[0].height || 675, alt: post.images[0].alt }]
@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }) {
         image: post.images.map((image) => image.src),
         datePublished: post.published,
         dateModified: post.updated,
-        author: { "@type": "Organization", name: post.author },
+        author: { "@type": "Person", name: post.author || site.author, url: site.url + "/about" },
         publisher: { "@type": "Organization", name: site.name },
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         url,
@@ -133,9 +133,9 @@ export default async function BlogPostPage({ params }) {
       <h1>{post.title}</h1>
       <p className="standfirst">{post.summary}</p>
       <div className="byline">
-        <span>By {post.author}</span>
+        <span>By <Link href="/about">{post.author || site.author}</Link>, student editor, researched from official sources</span>
         <span>Published {formatDate(post.published)}</span>
-        <span>Updated {formatDate(post.updated)}</span>
+        {post.updated && post.updated !== post.published && <span>Updated {formatDate(post.updated)}</span>}
       </div>
       <SafeImage image={post.images[0]} priority className="heroImage" />
       <p className="directAnswer">{post.directAnswer}</p>
