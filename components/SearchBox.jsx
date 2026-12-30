@@ -17,7 +17,7 @@ export default function SearchBox() {
   }, [query]);
   return (
     <section className="searchBox" id="search" aria-labelledby="searchTitle">
-      <h2 id="searchTitle">Search The Short Read</h2>
+      <p className="searchHeading" id="searchTitle">Search The Short Read</p>
       <label htmlFor="siteSearch">Search articles</label>
       <input
         id="siteSearch"

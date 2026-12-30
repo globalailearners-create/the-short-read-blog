@@ -11,7 +11,7 @@ export default function Footer() {
           <p>No signup. No newsletter. Just useful pages worth bookmarking.</p>
         </div>
         <nav aria-label="Categories">
-          <h2>Sections</h2>
+          <p className="footerHeading">Sections</p>
           {categories.map((category) => (
             <Link key={category.slug} href={"/category/" + category.slug}>
               {category.name}
@@ -19,7 +19,7 @@ export default function Footer() {
           ))}
         </nav>
         <nav aria-label="Trending now">
-          <h2>Trending now</h2>
+          <p className="footerHeading">Trending now</p>
           {["flu-contagious-period-2026-timeline", "return-christmas-gift-without-receipt-2026", "social-security-cola-2027-january-payment-calculator", "gold-rate-today"].map((slug) => {
             const post = getPost(slug);
             return post ? (
@@ -28,7 +28,7 @@ export default function Footer() {
           })}
         </nav>
         <nav aria-label="Essential pages">
-          <h2>Essential</h2>
+          <p className="footerHeading">Essential</p>
           <Link href="/about">About Us</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms and Conditions</Link>
