@@ -3,39 +3,15 @@ import ArticleCard from "../components/ArticleCard";
 import SafeImage from "../components/SafeImage";
 import SearchBox from "../components/SearchBox";
 import { formatDate, getPost, posts } from "../lib/posts";
+import { pageMetadata } from "../lib/metadata";
 
-export const metadata = {
-  title: "The Short Read | Gold Rate, AI Tools, Business Software and GTA 6 Answers",
-  description:
-    "Short valuable articles on gold rate today, best free AI tools for students, AI answering service cost, best CRM for small business, GTA 6 price and health answers.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    siteName: "The Short Read",
-    title: "The Short Read | Gold Rate, AI Tools, Business Software and GTA 6 Answers",
-    description:
-      "Short valuable articles on gold rate today, best free AI tools for students, AI answering service cost, best CRM for small business, GTA 6 price and health answers.",
-    url: "https://the-short-read-blog.vercel.app",
-    locale: "en_US",
-    images: [
-      {
-        url: "https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        width: 1400,
-        height: 900,
-        alt: "Gold rate today with gold necklace jewellery"
-      }
-    ]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The Short Read | Gold Rate, AI Tools, Business Software and GTA 6 Answers",
-    description:
-      "Short valuable articles on gold rate today, best free AI tools for students, AI answering service cost, best CRM for small business, GTA 6 price and health answers.",
-    images: [
-      "https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1400"
-    ]
-  }
-};
+export const metadata = pageMetadata({
+  title: "The Short Read Guides and Clear Answers",
+  description: "Practical guides on money, AI tools, business software, games, health and home life with named sources and clear checklists.",
+  path: "/",
+  image: "/images/pages/home.webp",
+  imageAlt: "The Short Read guides and clear answers"
+});
 
 export default function HomePage() {
   const featured = getPost("best-free-ai-tools-for-students") || posts[0];
@@ -80,7 +56,7 @@ export default function HomePage() {
           <p className="meta">No signup. No newsletter. Clear verdicts, tables, checklists and sources.</p>
         </div>
         <Link className="heroMedia" href={"/blog/" + featured.slug} aria-label={featured.title}>
-          <SafeImage image={featured.images[0]} priority />
+          <span className="srOnly">{featured.title}</span><SafeImage image={featured.images[0]} priority sizes="(max-width: 860px) calc(100vw - 32px), 520px" />
         </Link>
       </section>
 
@@ -114,7 +90,7 @@ export default function HomePage() {
 
       <article className="featured">
         <Link href={"/blog/" + featured.slug} aria-label={featured.title}>
-          <SafeImage image={featured.images[1]} priority />
+          <span className="srOnly">{featured.title}</span><SafeImage image={featured.images[1]} priority sizes="(max-width: 860px) calc(100vw - 32px), 520px" />
         </Link>
         <div>
           <p className="kicker">
@@ -129,7 +105,7 @@ export default function HomePage() {
             Updated {formatDate(featured.updated)} · {featured.readTime}
           </p>
           <Link className="readLink" href={"/blog/" + featured.slug}>
-            Read article
+            Read {featured.title}
           </Link>
         </div>
       </article>

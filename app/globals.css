@@ -143,3 +143,10 @@ main { min-height: 70vh; }
 .footerGrid{grid-template-columns:1.3fr .8fr 1.1fr .8fr}
 @media(max-width:980px){.articleLayout{grid-template-columns:1fr;gap:0}.stickyRail{position:static;padding:0 0 2rem}.railAd{min-height:90px}}
 @media(max-width:860px){.hero,.topicGrid{grid-template-columns:1fr}.hero{padding-top:2rem}.trendingStrip{align-items:flex-start;flex-direction:column}.footerGrid{grid-template-columns:1fr}}
+
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.footerHeading{font-size:1rem;font-family:Arial,Helvetica,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .7rem;font-weight:700}.searchHeading{font-size:1.85rem;line-height:1.2;font-weight:700;margin:0 0 1rem}.railHeading{font-size:1.45rem;line-height:1.2;margin:.4rem 0;font-weight:700}.railHeading a{color:var(--ink);text-decoration:none}
+img{max-width:100%;image-rendering:auto}
+.heroImage img,.articleBody figure img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.heroMedia img{aspect-ratio:16/10}
+.articleRow img{width:180px;max-width:100%}
+@media(max-width:640px){.articleRow{grid-template-columns:112px 1fr}.articleRow img{width:112px}}

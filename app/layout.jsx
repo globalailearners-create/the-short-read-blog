@@ -8,15 +8,12 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: "The Short Read | Short Answers on Money, AI, Gaming and Health",
-    template: "%s | The Short Read"
-  },
+  title: { default: "The Short Read Guides and Clear Answers" },
   description: site.description,
   keywords: [
     "gold rate today",
     "silver price today",
-    "ChatGPT vs Gemini vs Claude",
+    "ChatGPT Gemini and Claude comparison",
     "best AI for writing",
     "best AI for coding",
     "GTA 6 price",
@@ -40,25 +37,25 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: "The Short Read",
+    title: "The Short Read Guides and Clear Answers",
     description: site.description,
     url: site.url,
     locale: "en_US",
     images: [
       {
-        url: "https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        width: 1400,
+        url: "/images/pages/home.webp",
+        width: 1600,
         height: 900,
-        alt: "Gold rate today with gold necklace jewellery"
+        alt: "The Short Read guides and clear answers"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Short Read",
+    title: "The Short Read Guides and Clear Answers",
     description: site.description,
     images: [
-      "https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1400"
+      "/images/pages/home.webp"
     ]
   },
   verification: {
