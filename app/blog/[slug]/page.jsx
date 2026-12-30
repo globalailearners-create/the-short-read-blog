@@ -24,7 +24,7 @@ const postTables = {
   "social-security-cola-2027-january-payment-calculator": { title: "January 2027 payment dates, checked 26 December 2026", headers: ["Group", "First payment with 3.6 percent COLA"], rows: [["SSI", "31 December 2026"], ["Birthday 1 to 10", "13 January 2027"], ["Birthday 11 to 20", "20 January 2027"], ["Birthday 21 to 31", "27 January 2027"], ["Gross benefit 2000 dollars", "Rise of 72 dollars before deductions"]] },
   "how-to-sleep-better": { title: "Sleep numbers that matter, checked 27 December 2026", headers: ["Habit", "Target"], rows: [["Sleep for adults", "7 or more hours"], ["Wake time", "Same time every day"], ["Caffeine cutoff", "About 8 hours before bed"], ["Screens", "Off 30 minutes before bed"], ["Bedroom", "Quiet, dark and cool"]] },
   "save-money-on-groceries": { title: "Grocery leaks and fixes, checked 27 December 2026", headers: ["Leak", "Fix"], rows: [["Food thrown away", "Use first list and first in first out"], ["Impulse snacks", "List plus eat before shopping"], ["Name brand staples", "Store brand, compare unit price"], ["Big pack waste", "Smaller pack if you cannot finish it"], ["Daily top up trips", "One weekly shop with five dinners planned"]] },
-  "flu-symptoms-2026": { title: "Flu or cold, quick check", headers: ["Sign", "Flu", "Cold"], rows: [["Start", "Sudden", "Slow"], ["Fever", "Common", "Rare in adults"], ["Body aches", "Strong", "Mild"], ["Sneezing", "Sometimes", "Common"]] }
+  "flu-symptoms-2026": { title: "Flu at a glance, checked 30 December 2026", headers: ["Question", "Answer", "Source named"], rows: [["How fast does flu start?", "Suddenly, fever and body aches within a day", "CDC flu guidance"], ["How long does flu last?", "About a week for many people, cough can linger", "CDC and NHS flu advice"], ["When are you contagious?", "From 1 day before symptoms to 5 to 7 days after", "CDC flu guidance"], ["Antiviral clock", "Best within 48 hours of first symptom", "CDC guidance checked 26 December 2026"], ["Warning signs", "Trouble breathing, chest pain, confusion, dehydration", "CDC flu guidance"]] }
 };
 
 export function generateStaticParams() {
@@ -37,11 +37,11 @@ export async function generateMetadata({ params }) {
   if (!post) return {};
   const url = site.url + "/blog/" + post.slug;
   return {
-    title: post.title,
+    title: { absolute: post.title },
     description: post.metaDescription,
     keywords: [post.primaryKeyword, ...post.secondaryKeywords],
     authors: [{ name: post.author }],
-    alternates: { canonical: "/blog/" + post.slug },
+    alternates: { canonical: url },
     openGraph: {
       type: "article",
       title: post.title,
@@ -54,13 +54,13 @@ export async function generateMetadata({ params }) {
       authors: [post.author],
       section: post.category,
       tags: [post.primaryKeyword, ...post.secondaryKeywords],
-      images: [{ url: post.images[0].src, width: 1400, height: 900, alt: post.images[0].alt }]
+      images: [{ url: post.images[0].src.startsWith("http") ? post.images[0].src : site.url + post.images[0].src, width: post.images[0].width || 1200, height: post.images[0].height || 675, alt: post.images[0].alt }]
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.metaDescription,
-      images: [post.images[0].src]
+      images: [{ url: post.images[0].src.startsWith("http") ? post.images[0].src : site.url + post.images[0].src, alt: post.images[0].alt }]
     }
   };
 }
@@ -156,12 +156,8 @@ export default async function BlogPostPage({ params }) {
               <p key={paragraph}>{paragraph}</p>
             ))}
             {index === 0 && post.images[1] && <SafeImage image={post.images[1]} />}
-            {index === 1 && post.images[2] && post.images[3] && (
-              <div className="picturePair">
-                <SafeImage image={post.images[2]} />
-                <SafeImage image={post.images[3]} />
-              </div>
-            )}
+            {index === 1 && post.images[2] && <SafeImage image={post.images[2]} />}
+            {index === 2 && post.images[3] && <SafeImage image={post.images[3]} />}
           </section>
         ))}
         <section className="checklist" aria-labelledby="checklistTitle">
@@ -205,9 +201,9 @@ export default async function BlogPostPage({ params }) {
       {next && (
         <section className="railBox">
           <p className="kicker"><span>Next read</span></p>
-          <h2><Link href={"/blog/" + next.slug}>{next.title}</Link></h2>
+          <p className="railHeading"><Link href={"/blog/" + next.slug}>{next.title}</Link></p>
           <p>{next.summary}</p>
-          <Link className="readLink" href={"/blog/" + next.slug}>Read next</Link>
+          <Link className="readLink" href={"/blog/" + next.slug}>Read {next.title}</Link>
         </section>
       )}
       <section className="railBox">
