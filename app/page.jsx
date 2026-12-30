@@ -66,7 +66,7 @@ export default function HomePage() {
     <div className="wrap">
       <section className="hero">
         <div className="heroText">
-          <p className="kicker"><span>Updated daily</span><span>Checked 25 December 2026</span></p>
+          <p className="kicker"><span>Updated daily</span><span>Checked {formatDate(latest[0].updated)}</span></p>
           <h1>The Short Read</h1>
           <p className="heroLead">
             Real answers in about three minutes. Money prices, AI tools, business software,
@@ -93,22 +93,22 @@ export default function HomePage() {
         </nav>
       </section>
 
-      <section className="todayStrip" aria-label="Today updates">
+      <section className="todayStrip" aria-label="Deadline updates">
         <div>
-          <strong>Student deadline</strong>
+          <strong><Link href="/blog/best-free-ai-tools-for-students">Student deadline</Link></strong>
           Google AI Pro student offer redeem by 31 December 2026 if eligible.
         </div>
         <div>
-          <strong>Business software</strong>
-          AI answering cost and CRM picks for owners, checked 18 December 2026.
+          <strong><Link href="/blog/ssi-january-payment-december-31-2026-budget">SSI payment</Link></strong>
+          January SSI money arrives 31 December 2026. Budget the 32 day gap.
         </div>
         <div>
-          <strong>Gold today</strong>
-          Near 3637 dollars an ounce. Last checked 26 December 2026.
+          <strong><Link href="/blog/fsa-carryover-guide-2026-plan-types">FSA deadline</Link></strong>
+          Only 680 dollars can roll over after 31 December 2026, and only if your plan allows it.
         </div>
         <div>
-          <strong>AI tool of the week</strong>
-          Gemini vs ChatGPT, picked by job. Checked 18 December 2026.
+          <strong><Link href="/blog/energy-price-cap-january-2027-guide">UK energy cap</Link></strong>
+          Typical dual fuel bill rises to 2,166 pounds a year from 1 January 2027.
         </div>
       </section>
 
