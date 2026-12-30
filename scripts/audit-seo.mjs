@@ -31,6 +31,7 @@ for (const post of posts) {
   if (new Set(headings).size !== headings.length) errors.push(`Duplicate H2 in ${post.slug}`);
   if (words([post.directAnswer, post.sections, post.faq, post.checklist]) < 300) errors.push(`Low content in ${post.slug}`);
   if (!post.sources?.length) errors.push(`Missing sources in ${post.slug}`);
+  if (post.author !== "Syed Owais Ali") errors.push(`Missing author byline data in ${post.slug}`);
   if (!post.related?.length) errors.push(`Missing internal links in ${post.slug}`);
   for (const image of post.images) {
     const key = image.src.split("?")[0];
@@ -85,4 +86,11 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
+
+
+const articleTemplate = fs.readFileSync(path.join(root, "app/blog/[slug]/page.jsx"), "utf8");
+for (const phrase of ["student editor, researched from official sources", 'href="/about"', '"@type": "Person"']) {
+  if (!articleTemplate.includes(phrase)) errors.push(`Article template missing byline element ${phrase}`);
+}
+if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("SEO audit passed");
