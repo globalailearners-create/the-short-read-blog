@@ -1,15 +1,13 @@
 import Link from "next/link";
+import { pageMetadata } from "../../lib/metadata";
 
-export const metadata = {
-  title: "Privacy Policy",
-  description: "Privacy Policy for The Short Read, including cookies, advertising, analytics, external links and reader choices.",
-  alternates: { canonical: "/privacy" },
-  openGraph: {
-    title: "Privacy Policy | The Short Read",
-    description: "Privacy Policy for The Short Read, including cookies, advertising, analytics, external links and reader choices.",
-    type: "website"
-  }
-};
+export const metadata = pageMetadata({
+  title: "Privacy Policy for The Short Read Website",
+  description: "Read how The Short Read handles cookies, advertising, analytics, external links, server logs and reader privacy choices.",
+  path: "/privacy",
+  image: "/images/pages/privacy.webp",
+  imageAlt: "Privacy Policy for The Short Read Website"
+});
 
 export default function Page() {
   return (
