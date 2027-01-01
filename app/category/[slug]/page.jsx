@@ -4,6 +4,8 @@ import ArticleCard from "../../../components/ArticleCard";
 import { categories, getCategory, postsByCategory } from "../../../lib/posts";
 import { pageMetadata } from "../../../lib/metadata";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return categories.map((category) => ({ slug: category.slug }));
 }
@@ -12,7 +14,8 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const category = getCategory(slug);
   if (!category) return {};
-  const firstPost = postsByCategory(slug)[0];
+  const categoryPosts = postsByCategory(slug);
+  const firstPost = categoryPosts[0];
   let description = category.intro.split(". ")[0] + ".";
   if (description.length < 90) description += " Browse checked guides, tables and checklists in this section.";
   if (description.length > 140) description = description.slice(0, 140).replace(/\s+\S*$/, "") + ".";
@@ -21,7 +24,8 @@ export async function generateMetadata({ params }) {
     description,
     path: "/category/" + category.slug,
     image: firstPost ? firstPost.images[0].src : "/images/pages/home.webp",
-    imageAlt: firstPost ? firstPost.images[0].alt : category.name + " guides"
+    imageAlt: firstPost ? firstPost.images[0].alt : category.name + " guides",
+    robots: categoryPosts.length < 3 ? { index: false, follow: true } : { index: true, follow: true }
   });
 }
 
