@@ -27,6 +27,8 @@ const postTables = {
   "flu-symptoms-2026": { title: "Flu at a glance, checked 30 December 2026", headers: ["Question", "Answer", "Source named"], rows: [["How fast does flu start?", "Suddenly, fever and body aches within a day", "CDC flu guidance"], ["How long does flu last?", "About a week for many people, cough can linger", "CDC and NHS flu advice"], ["When are you contagious?", "From 1 day before symptoms to 5 to 7 days after", "CDC flu guidance"], ["Antiviral clock", "Best within 48 hours of first symptom", "CDC guidance checked 26 December 2026"], ["Warning signs", "Trouble breathing, chest pain, confusion, dehydration", "CDC flu guidance"]] }
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
@@ -42,6 +44,7 @@ export async function generateMetadata({ params }) {
     keywords: [post.primaryKeyword, ...post.secondaryKeywords],
     authors: [{ name: post.author || site.author }],
     alternates: { canonical: url },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
     openGraph: {
       type: "article",
       title: post.title,
