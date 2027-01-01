@@ -19,12 +19,12 @@ export default function robots() {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/private/"]
+        disallow: ["/api/", "/admin/", "/private/", "/search", "/search/", "/tag/", "/page/"]
       },
       ...aiCrawlers.map((userAgent) => ({
         userAgent,
         allow: "/",
-        disallow: ["/api/"]
+        disallow: ["/api/", "/search", "/search/", "/tag/", "/page/"]
       }))
     ],
     sitemap: base + "/sitemap.xml",

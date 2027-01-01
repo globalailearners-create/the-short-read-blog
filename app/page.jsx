@@ -8,7 +8,7 @@ import { pageMetadata } from "../lib/metadata";
 export const metadata = pageMetadata({
   title: "The Short Read Guides and Clear Answers",
   description: "Practical guides on money, AI tools, business software, games, health and home life with named sources and clear checklists.",
-  path: "/",
+  path: "",
   image: "/images/pages/home.webp",
   imageAlt: "The Short Read guides and clear answers"
 });
@@ -71,16 +71,16 @@ export default function HomePage() {
 
       <section className="todayStrip" aria-label="Deadline updates">
         <div>
-          <strong><Link href="/blog/best-free-ai-tools-for-students">Student deadline</Link></strong>
-          Google AI Pro student offer redeem by 31 December 2026 if eligible.
+          <strong><Link href="/blog/holiday-return-deadlines-by-store-2027">Return deadlines</Link></strong>
+          Apple and Target windows close 8 January 2027. Best Buy and Amazon close 15 January 2027.
         </div>
         <div>
-          <strong><Link href="/blog/ssi-january-payment-december-31-2026-budget">SSI payment</Link></strong>
-          January SSI money arrives 31 December 2026. Budget the 32 day gap.
+          <strong><Link href="/blog/social-security-cola-2027-january-payment-calculator">Social Security</Link></strong>
+          January payments land 13, 20 or 27 January 2027 depending on your birth date.
         </div>
         <div>
-          <strong><Link href="/blog/fsa-carryover-guide-2026-plan-types">FSA deadline</Link></strong>
-          Only 680 dollars can roll over after 31 December 2026, and only if your plan allows it.
+          <strong><Link href="/blog/401k-hsa-limits-2027-calculator">401k and HSA limits</Link></strong>
+          Set your January 2027 paycheck amount from the new yearly limits, not last year.
         </div>
         <div>
           <strong><Link href="/blog/energy-price-cap-january-2027-guide">UK energy cap</Link></strong>
